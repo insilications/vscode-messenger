@@ -13,8 +13,14 @@
     "lib",
     "src"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.mjs",
+      "default": "./lib/index.mjs"
+    }
+  },
   "scripts": {
     "clean": "rimraf lib",
     "build": "tsc",
