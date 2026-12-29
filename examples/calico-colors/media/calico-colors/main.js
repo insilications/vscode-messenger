@@ -1,18 +1,16 @@
 /* eslint-disable no-undef */
-/* eslint-disable @typescript-eslint/no-var-requires */
 
 /**
  * See https://github.com/Microsoft/vscode-extension-samples/tree/main/webview-view-sample
  */
 
+import { Messenger } from 'vscode-messenger-webview';
 
 // This script will be run within the webview itself
 // It cannot access the main VS Code APIs directly.
-(function () {
-    const vscode = acquireVsCodeApi();
-    const vscode_messenger = require("vscode-messenger-webview");
-    
-    const messenger = new vscode_messenger.Messenger(vscode);
+const vscode = acquireVsCodeApi();
+
+const messenger = new Messenger(vscode);
 
     const oldState = vscode.getState() || { colors: [] };
 
@@ -97,6 +95,5 @@
         colors.push({ value: await getNewCalicoColor() });
         updateColorList(colors);
     }
-}());
 
 

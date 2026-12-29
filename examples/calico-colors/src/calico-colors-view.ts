@@ -1,7 +1,7 @@
 /* eslint-disable */
 import * as vscode from 'vscode';
 import { Messenger } from 'vscode-messenger';
-import { NotificationType, RequestType } from "vscode-messenger-common";
+import type { NotificationType, RequestType } from 'vscode-messenger-common';
 
 // Calico colors view
 export const colorSelectType: NotificationType<string> = { method: 'colorSelected' };
@@ -23,7 +23,7 @@ export class ColorsViewProvider implements vscode.WebviewViewProvider {
 
     public resolveWebviewView(
         webviewView: vscode.WebviewView,
-        context: vscode.WebviewViewResolveContext,
+        _context: vscode.WebviewViewResolveContext,
         _token: vscode.CancellationToken,
     ) {
         this._view = webviewView;
@@ -49,7 +49,7 @@ export class ColorsViewProvider implements vscode.WebviewViewProvider {
         }));
 
         // Additional functionality to demonstrate request handler (rate limit: max 2 per 4s)
-        disposables.push(this.messenger.onRequest(availableColorsType, async (params: string) => {
+        disposables.push(this.messenger.onRequest(availableColorsType, async (_params: string) => {
             const now = Date.now();
             // Expire timestamps outside the 4-second sliding window
             while (this._requestTimestamps.length > 0 && now - this._requestTimestamps[0] > 4000) {
@@ -118,7 +118,7 @@ export class ColorsViewProvider implements vscode.WebviewViewProvider {
 
 				<button class="add-color-button">Add Color</button>
 
-				<script nonce="${nonce}" src="${scriptUri}"></script>
+				<script type="module" nonce="${nonce}" src="${scriptUri}"></script>
 			</body>
 			</html>`;
     }

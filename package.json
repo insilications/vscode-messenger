@@ -1,14 +1,15 @@
 {
   "name": "vscode-messenger",
   "private": true,
+  "type": "module",
   "scripts": {
-    "clean": "rimraf \"packages/**/lib\" \"packages/**/build\" \"packages/**/*.tsbuildinfo\" \"examples/**/out\" \"examples/**/*.tsbuildinfo\" \"examples/**/media/web-view-bundle*.js\"",
+    "clean": "rimraf \"packages/*/lib\" \"packages/vscode-messenger-devtools/webview-ui/build\" \"packages/*/*.tsbuildinfo\" \"packages/vscode-messenger-devtools/webview-ui/*.tsbuildinfo\" \"examples/*/out\" \"examples/*/*.tsbuildinfo\" \"examples/*/media/web-view-bundle*.js*\"",
     "clean:modules": "rimraf \"node_modules\" \"packages/*/node_modules\" \"packages/*/*/node_modules\" \"examples/*/node_modules\"",
-    "build": "tsc -b tsconfig.build.json && bun run browserify --workspaces --if-present && bun run build --workspace=packages/vscode-messenger-devtools/webview-ui && bun run lint",
+    "build": "tsc -b tsconfig.build.json && bun run --filter vscode-messenger-common --filter vscode-messenger --filter vscode-messenger-webview bundle && bun run --filter vscode-messenger-devtools --filter calico-colors bundle && bun run --filter devtools-ui build",
     "watch": "tsc -b tsconfig.build.json -w",
     "test": "jest",
-    "lint": "bun run lint --workspaces",
-    "prepare-next": "bun run prepare:next --if-present --workspaces",
+    "lint": "bun run --workspaces --if-present lint",
+    "prepare-next": "bun run --workspaces --if-present prepare:next",
     "publish-next": "npm publish --tag next --access public --workspaces",
     "publish-latest": "npm publish --tag latest --access public --workspaces"
   },

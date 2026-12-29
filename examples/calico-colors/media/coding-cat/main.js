@@ -1,26 +1,23 @@
 /* eslint-disable no-undef */
-/* eslint-disable @typescript-eslint/no-var-requires */
 
-const { BROADCAST } = require("vscode-messenger-common");
+import { BROADCAST } from 'vscode-messenger-common';
+import { Messenger } from 'vscode-messenger-webview';
 
 // This script will be run within the webview itself
 // It cannot access the main VS Code APIs directly.
 
-(function () {
-    const vscode = acquireVsCodeApi();
-    const vscode_messenger = require("vscode-messenger-webview");
+const vscode = acquireVsCodeApi();
 
-    const oldState = /** @type {{ count: number} | undefined} */ (vscode.getState());
+const oldState = /** @type {{ count: number} | undefined} */ (vscode.getState());
 
-    const counter = /** @type {HTMLElement} */ (document.getElementById('lines-of-code-counter'));
-    console.log('Initial state', oldState);
+const counter = /** @type {HTMLElement} */ (document.getElementById('lines-of-code-counter'));
+console.log('Initial state', oldState);
 
-    let currentCount = (oldState && oldState.count) || 0;
-    counter.textContent = `${currentCount}`;
+let currentCount = (oldState && oldState.count) || 0;
+counter.textContent = `${currentCount}`;
 
-
-    // create new messenger instance
-    const messenger = new vscode_messenger.Messenger(vscode);
+// create new messenger instance
+const messenger = new Messenger(vscode);
 
     setInterval(() => {
         counter.textContent = `${currentCount++} `;
@@ -49,4 +46,3 @@ const { BROADCAST } = require("vscode-messenger-common");
 
     // start listening for messages
     messenger.start();
-}());

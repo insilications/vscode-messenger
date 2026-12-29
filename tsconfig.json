@@ -9,6 +9,7 @@
     "composite": true,
     "declaration": true,
     "declarationMap": true,
+    "emitDeclarationOnly": true,
     "esModuleInterop": true,
     "experimentalDecorators": true,
     "forceConsistentCasingInFileNames": true,
@@ -18,12 +19,11 @@
     "isolatedDeclarations": false,
     "isolatedModules": true,
     "lib": [
-      "ESNext",
-      "DOM"
+      "ESNext"
     ],
-    "module": "NodeNext",
+    "module": "ESNext",
     "moduleDetection": "force",
-    "moduleResolution": "NodeNext",
+    "moduleResolution": "bundler",
     "noErrorTruncation": true,
     "noImplicitAny": true,
     "noImplicitReturns": true,

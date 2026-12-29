@@ -1,13 +1,24 @@
 {
-	"compilerOptions": {
-		"module": "commonjs",
-		"target": "ES2019",
-		"lib": ["ES2019", "dom"],
-		"outDir": "out",
-		"sourceMap": true,
-		"strict": true,
-		"rootDir": "src"
-	},
-	"references": [{ "path": "../../packages/vscode-messenger" }, {"path": "../../packages/vscode-messenger-common" }],
-	"exclude": ["out", "node_modules", ".vscode-test"]
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "composite": false,
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+    "rootDir": "src"
+  },
+  "references": [
+    { "path": "../../packages/vscode-messenger-common" },
+    { "path": "../../packages/vscode-messenger" }
+  ],
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "out",
+    "node_modules",
+    ".vscode-test"
+  ]
 }

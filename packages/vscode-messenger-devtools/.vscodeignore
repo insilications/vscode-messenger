@@ -34,4 +34,4 @@ media
 **/*.map
 **/*.ts
 **/tsconfig.tsbuildinfo
-**/esbuild.config.js
+**/rolldown.config.*

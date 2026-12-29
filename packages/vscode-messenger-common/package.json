@@ -22,9 +22,10 @@
     }
   },
   "scripts": {
-    "clean": "rimraf lib",
-    "build": "tsc",
-    "watch": "tsc --watch",
+    "clean": "rimraf lib tsconfig.tsbuildinfo",
+    "bundle": "rolldown -c",
+    "build": "tsc -b && bun run bundle",
+    "watch": "rolldown -c -w",
     "lint": "eslint src",
     "prepare:next": "npm --workspaces-update false --no-git-tag-version version \"$(semver $npm_package_version)-next.$(git rev-parse --short HEAD)\"",
     "publish:next": "npm publish --tag next",

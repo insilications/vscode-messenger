@@ -5,9 +5,13 @@
     "outDir": "./lib",
     "rootDir": "./src",
     "declaration": true,
-    "emitDeclarationOnly": false,
+    "emitDeclarationOnly": true,
     "declarationMap": true
   },
+  "references": [
+    { "path": "../vscode-messenger-common" },
+    { "path": "../vscode-messenger" }
+  ],
   "include": [
     "src/**/*"
   ],

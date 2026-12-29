@@ -1,14 +1,15 @@
 {
   "compilerOptions": {
-    "target": "esnext",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "target": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "useDefineForClassFields": true,
     "allowJs": false,
     "skipLibCheck": true,
     "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
-    "module": "esnext",
+    "module": "ESNext",
+    "moduleDetection": "force",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
@@ -17,5 +18,10 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
+  "references": [
+    { "path": "../../vscode-messenger-common" },
+    { "path": "../../vscode-messenger-webview" },
+    { "path": "../../vscode-messenger" }
+  ],
   "include": ["./src"]
 }

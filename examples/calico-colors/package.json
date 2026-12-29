@@ -66,20 +66,21 @@
     }
   },
   "scripts": {
-    "clean": "rimraf out",
-    "build": "npm run compile",
-    "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./ && npm run browserify",
+    "clean": "rimraf out tsconfig.tsbuildinfo media/web-view-bundle*.js*",
+    "bundle": "rolldown -c",
+    "build": "bun run compile",
+    "vscode:prepublish": "bun run compile",
+    "compile": "tsc -b && bun run bundle",
     "lint": "eslint src",
-    "browserify": "browserify ./media/calico-colors/main.js > ./media/web-view-bundle-calico-colors.js && browserify ./media/coding-cat/main.js > ./media/web-view-bundle-coding-cat.js",
-    "watch": "tsc -w -p ./"
+    "watch": "rolldown -c -w"
   },
   "dependencies": {
     "vscode-messenger": "^0.7",
+    "vscode-messenger-common": "^0.7",
     "vscode-messenger-webview": "^0.7"
   },
   "devDependencies": {
-    "browserify": "^17.0.0",
+    "@types/node": "^18.0.0",
     "@types/vscode": "^1.53.0"
   }
 }

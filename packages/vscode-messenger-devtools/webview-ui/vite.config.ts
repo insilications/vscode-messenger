@@ -12,10 +12,6 @@ export default defineConfig(({ mode }) => (
     define: {
         'process.env.NODE_ENV': JSON.stringify(mode),
     },
-    resolve: {
-        // otherwise rollup fails to resolve exported vscode-messenger-webview types
-        preserveSymlinks: true
-    },
     build: {
         outDir: 'build',
         sourcemap: true,
@@ -25,7 +21,7 @@ export default defineConfig(({ mode }) => (
                 entryFileNames: 'assets/[name].js',
                 chunkFileNames: 'assets/[name].js',
                 assetFileNames: 'assets/[name].[ext]',
-                sourcemapBaseUrl: `file://${resolve(__dirname)}/build/assets/`, // <-- resolves tsx sources in debugger
+                sourcemapBaseUrl: `file://${resolve(import.meta.dirname)}/build/assets/`, // <-- resolves tsx sources in debugger
                 sourcemap: true,
                 manualChunks: {
                     'vendor-baukasten': ['baukasten-ui'],
